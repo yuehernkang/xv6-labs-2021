@@ -17,6 +17,7 @@ int main() {
     //Parent sends a byte to the child, child should print <pid> received ping
     // Process pid 0 is the CHILD
     if (new_process == 0) {
+        // Calling read puts a process to sleep until another process calls write, this lets us enforce strict execution order
         read(p[0], &a, 1);
         printf("%d: received ping\n", getpid());
         exit(0);
